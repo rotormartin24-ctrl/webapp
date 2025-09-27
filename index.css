@@ -1,0 +1,159 @@
+/* ============================
+   GLOBAL STYLES
+============================ */
+body {
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark {
+  background-color: #1f2937;
+  color: #f9fafb;
+}
+
+/* ============================
+   SIDEBAR BUTTONS
+============================ */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  width: 100%;
+  text-align: left;
+  border-radius: 0.75rem; /* rounded-xl */
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1); /* shadow-sm */
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transform: translateX(3px);
+}
+
+.nav-item.active {
+  background-color: rgba(255, 255, 255, 0.15);
+  font-weight: 600;
+}
+
+.dark .nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ============================
+   NOTIFICATION BELL
+============================ */
+@keyframes ring {
+  0% { transform: rotate(0); }
+  10% { transform: rotate(15deg); }
+  20% { transform: rotate(-15deg); }
+  30% { transform: rotate(10deg); }
+  40% { transform: rotate(-10deg); }
+  50% { transform: rotate(5deg); }
+  60% { transform: rotate(-5deg); }
+  70% { transform: rotate(0); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.6; }
+}
+
+#notifBtn i {
+  animation: ring 2s infinite;
+  transform-origin: top center;
+  transition: transform 0.3s ease-in-out;
+}
+
+#notifBtn:hover i {
+  transform: scale(1.2);
+}
+
+#notifBtn span {
+  animation: pulse 1.5s infinite;
+  display: inline-block;
+  transform-origin: center;
+}
+
+/* ============================
+   QUICK ACTION / MAIN BUTTONS
+============================ */
+.btn-primary, #exportCSV, label[for="importCSV"] {
+  border-radius: 0.75rem;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary:hover, #exportCSV:hover, label[for="importCSV"]:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Save Button Gradient */
+#saveSale {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  transition: all 0.3s ease;
+}
+
+#saveSale:hover {
+  background: linear-gradient(135deg, #b91c1c, #dc2626);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* ============================
+   TOAST NOTIFICATION
+============================ */
+#toastMsg {
+  transition: all 0.4s ease-in-out;
+  transform: translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#toastMsg.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================
+   TABLES & FORMS
+============================ */
+table th, table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.form-input {
+  border-radius: 0.5rem;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #14b8a6; /* teal-500 */
+  box-shadow: 0 0 0 3px rgba(20,184,166,0.3);
+}
+
+/* ============================
+   DARK MODE SUPPORT
+============================ */
+.dark table th, .dark table td {
+  color: #d1d5db;
+}
+
+.dark .form-input {
+  background-color: #374151;
+  color: #f9fafb;
+  border-color: #4b5563;
+}
+
+.dark .toast {
+  background-color: #14b8a6;
+  color: white;
+}
